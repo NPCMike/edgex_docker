@@ -1,0 +1,61 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - prometheus:9090
+
+  - job_name: node-exporter
+    static_configs:
+      - targets:
+          - node-exporter:9100
+
+  - job_name: cadvisor
+    static_configs:
+      - targets:
+          - cadvisor:8080
+
+  - job_name: edgex-core-data
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - core-data:59880
+
+  - job_name: edgex-core-metadata
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - core-metadata:59881
+
+  - job_name: edgex-core-command
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - core-command:59882
+
+  - job_name: edgex-core-keeper
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - core-keeper:59890
+
+  - job_name: edgex-device-virtual
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - device-virtual:59900
+
+  - job_name: edgex-device-rest
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - device-rest:59986
+
+  - job_name: edgex-rules-engine
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - rules-engine:59720
